@@ -1,0 +1,265 @@
+﻿@{
+
+    ViewBag.Title = "Property Owner";
+
+}
+
+
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <!-- Left side: Title -->
+    <div class="page-title">
+        <h4 class="mb-0">@ViewBag.Title</h4>
+    </div>
+
+    <!-- Right side: Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 bg-transparent p-0">
+            <li class="breadcrumb-item">
+                <a href="/" class="text-decoration-none text-muted">
+                    <i class="ti ti-home me-1"></i> Home
+                </a>
+            </li>
+            <li class="breadcrumb-item text-muted">
+                System Setup
+            </li>
+            <li class="breadcrumb-item active text-primary" aria-current="page">
+                @ViewBag.Title
+            </li>
+        </ol>
+    </nav>
+</div>
+
+
+<div class="d-flex">
+    <div class="card w-100">
+        <div class="p-3">
+            <div class="row">
+                <div class="col-sm-10">
+                    <div class="d-flex align-items-start flex-wrap">
+                        <label for="membersearch-input" class="visually-hidden">Search</label>
+                        <input type="search" class="form-control border-light bg-light bg-opacity-50 rounded-pill" id="membersearch-input"
+                               placeholder="Search...">
+                    </div>
+
+                    <!-- 🔽 Entries limit dropdown -->
+                    <div class="mt-2">
+                        <label class="form-label mb-0 small d-flex align-items-center text-muted">
+                            <span class="me-1">Show</span>
+                            <select id="entriesLimit" class="form-select form-select-sm rounded-pill" style="width: 70px">
+                                <option value="5">5</option>
+                                <option value="10" selected>10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                            </select>
+                            <span class="ms-1">entries</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-sm-2">
+                    <button class="btn btn-primary mt-2 mt-md-0 rounded-pill" type="button">
+                        <i class="ti ti-filter me-2 align-middle"></i>Search
+                    </button>
+                    <a href="#"
+                       class="btn btn-primary rounded-circle shadow fab-button"
+                       data-bs-toggle="offcanvas"
+                       data-bs-target="#offcanvasRight"
+                       aria-controls="offcanvasRight">
+                        <i class="ti ti-plus fs-3"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        @{
+            var names = new[] {
+        "Juan Dela Cruz", "Maria Santos", "Carlos Mendoza", "Ana Reyes",
+        "Jose Ramirez", "Luisa Dizon", "Marco Cruz", "Isabel Garcia",
+        "Rafael Torres", "Carmen Flores"
+    };
+
+            var ownerTypes = new[] {
+        "Individual", "Corporation", "Organization", "Co-owner"
+    };
+
+            var random = new Random();
+        }
+        <div class="table-responsive">
+            <table class="table table-hover table-centered table-nowrap border-top mb-0">
+                <thead class="bg-light bg-opacity-25">
+                    <tr>
+                        <th class="ps-3 fw-bold fs-12 text-muted">#</th>
+                        <th class="ps-3 fw-bold fs-12 text-muted">Name</th>
+                        <th class="ps-3 fw-bold fs-12 text-muted">Type</th>
+                        <th class="ps-3 fw-bold fs-12 text-muted">Address</th>
+                        <th class="fs-12 fw-bold text-muted">Last Update</th>
+                        <th class="fs-12 fw-bold text-muted">Status</th>
+                        <th class="fs-12 fw-bold text-muted" style="width: 80px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var i = 0; i < 10; i++)
+                    {
+                        var name = names[i % names.Length];
+                        var ownerType = ownerTypes[random.Next(ownerTypes.Length)];
+                        var lastUpdate = DateTime.Now.AddDays(-random.Next(30)).ToString("MMMM dd, yyyy");
+
+                        <tr>
+                            <td class="ps-3">@((i + 1))</td>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div>
+                                        <p class="mb-0 fw-medium">@name</p>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge bg-info mb-2">@ownerType</span>
+                            </td>
+                            <td>
+                                <div>
+                                    <p class="mb-0 fw-medium">Brgy. GPS, Koronadal City</p>
+                                    <span class="fs-12">Philippines, 9800</span>
+                                </div>
+                            </td>
+                            <td>@lastUpdate</td>
+                            <td>
+                                <span class="badge bg-primary">Active</span>
+                            </td>
+                            <td>
+                                <div class="hstack gap-1 justify-content-end">
+                                    <a href="javascript:void(0);" class="btn btn-soft-primary btn-icon btn-sm rounded-circle">
+                                        <i class="ti ti-eye"></i>
+                                    </a>
+                                    <a href="javascript:void(0);" class="btn btn-soft-success btn-icon btn-sm rounded-circle">
+                                        <i class="ti ti-edit fs-16"></i>
+                                    </a>
+                                    <a href="javascript:void(0);" class="btn btn-soft-danger btn-icon btn-sm rounded-circle">
+                                        <i class="ti ti-ban"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <nav style="margin: 1rem">
+                <ul class="pagination pagination-boxed justify-content-end">
+                    <li class="page-item">
+                        <a class="page-link" href="javascript: void(0);" aria-label="Previous">
+                            <i class="ti ti-chevron-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item"><a class="page-link" href="javascript: void(0);">1</a></li>
+                    <li class="page-item active"><a class="page-link" href="javascript: void(0);">2</a></li>
+                    <li class="page-item"><a class="page-link" href="javascript: void(0);">3</a></li>
+                    <li class="page-item"><a class="page-link" href="javascript: void(0);">4</a></li>
+                    <li class="page-item"><a class="page-link" href="javascript: void(0);">5</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="javascript: void(0);" aria-label="Next">
+                            <i class="ti ti-chevron-right align-middle"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+    </div>
+</div>
+
+
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight"
+     aria-labelledby="offcanvasRightLabel" style="width: 400px;">
+    <div class="offcanvas-body">
+        <a href="javascript:void(0);"
+           class="btn btn-soft-danger btn-icon btn-sm rounded-circle ms-auto"
+           data-bs-dismiss="offcanvas"
+           aria-label="Close" style="float:right">
+            <i class="ti ti-x"></i>
+        </a>
+        <form>
+            <center><h4 class="mb-1 fw-bold text-primary p-2">Register Owner</h4></center>
+            <hr />
+            <div class="mb-3">
+                <p class="mb-1 fw-bold text-muted fs-6">Owner Type</p>
+                <select class="form-control select2 rounded-pill" data-toggle="select2">
+                    <option>Select</option>
+                    <option value="AK">Corporate</option>
+                    <option value="AK">Individual</option>
+                    <option value="AK">Other</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <p class="mb-1 fw-bold text-muted fs-6">Firstname</p>
+                <input type="text" id="simpleinput" class="form-control rounded-pill">
+            </div>
+            <div class="mb-3">
+                <p class="mb-1 fw-bold text-muted fs-6">Middlename</p>
+                <input type="text" id="simpleinput" class="form-control rounded-pill">
+            </div>
+            <div class="mb-3">
+                <p class="mb-1 fw-bold text-muted fs-6">Lastname</p>
+                <input type="text" id="simpleinput" class="form-control rounded-pill">
+            </div>
+            <div class="mb-3">
+                <p class="mb-1 fw-bold text-muted fs-6">Province</p>
+                <select class="form-control form-select-sm  form-control-sm rounded-pill" data-toggle="select2">
+                    <option>Select</option>
+                    <option value="AK">South Cotabato</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <p class="mb-1 fw-bold text-muted fs-6">City/Municipality</p>
+                <select class="form-control form-select-sm  form-control-sm rounded-pill" data-toggle="select2">
+                    <option>Select</option>
+                    <option value="AK">Koronadal City</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <p class="mb-1 fw-bold text-muted fs-6">Barangay</p>
+                <select class="form-control form-select-sm  form-control-sm" data-toggle="select2">
+                    <option>Select</option>
+                    <option value="AK">Barangay A</option>
+                </select>
+            </div>
+        </form>
+        <button class="btn btn-primary w-100 rounded-pill" onclick="SaveOwner()"> Save</button>
+    </div> <!-- end offcanvas-body-->
+</div> <!-- end offcanvas-->
+
+@section scripts
+{
+    <script src="/js/components/form-fileupload.js"></script>
+}
+<script>
+    function SaveOwner() {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            customClass: {
+                confirmButton: 'btn btn-primary me-2 mt-2',
+                cancelButton: 'btn btn-danger mt-2',
+            },
+            confirmButtonText: "Yes, delete it!",
+            buttonsStyling: false,
+            showCloseButton: true
+        }).then(function (result) {
+            if (result.value) {
+                Swal.fire({
+                    title: 'Deleted!',
+                    text: 'Your file has been deleted.',
+                    icon: 'success',
+                    customClass: {
+                        confirmButton: 'btn btn-primary mt-2',
+                    },
+                    buttonsStyling: false
+                })
+            }
+        });
+    }
+</script>

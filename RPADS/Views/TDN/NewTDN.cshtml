@@ -1,0 +1,129 @@
+﻿
+@{
+    ViewBag.Title = "TDN Registration";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <!-- Left side: Title -->
+    <div class="page-title">
+        <h4 class="mb-0">@ViewBag.Title</h4>
+    </div>
+
+    <!-- Right side: Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 bg-transparent p-0">
+            <li class="breadcrumb-item">
+                <a href="/" class="text-decoration-none text-muted">
+                    <i class="ti ti-home me-1"></i> Home
+                </a>
+            </li>
+            <li class="breadcrumb-item active text-primary" aria-current="page">
+                @ViewBag.Title
+            </li>
+        </ol>
+    </nav>
+</div>
+
+
+
+<div class="container">
+
+    <div class="card">
+        <div class="card-body">
+
+            <div class="row">
+                <div class="col-sm-4">
+                    <p class="mb-1 fw-bold text-muted fs-6">Property Classification</p>
+                    <select class="form-control form-select-sm  form-control-sm rounded-pill" data-toggle="select2">
+                        <option>Select</option>
+                        <option value="AK">Land</option>
+                        <option value="AK">Building</option>
+                        <option value="AK">Machinery</option>
+                    </select>
+                </div>
+                <div class="col-sm-4">
+                    <p class="mb-1 fw-bold text-muted fs-6">TDN</p>
+                    <input type="text" id="simpleinput" class="form-control rounded-pill">
+                </div>
+                <div class="col-sm-4">
+                    <p class="mb-1 fw-bold text-muted fs-6">Date Registered</p>
+                    <input type="date" id="simpleinput" class="form-control rounded-pill">
+                </div>
+                <div class="col-sm-4">
+                    <p class="mb-1 fw-bold text-muted fs-6">Province</p>
+                    <select class="form-control form-select-sm  form-control-sm rounded-pill" data-toggle="select2">
+                        <option>Select</option>
+                        <option value="AK">South Cotabato</option>
+                    </select>
+                </div>
+                <div class="col-sm-4">
+                    <p class="mb-1 fw-bold text-muted fs-6">City/Municipality</p>
+                    <select class="form-control form-select-sm  form-control-sm rounded-pill" data-toggle="select2">
+                        <option>Select</option>
+                        <option value="AK">Koronadal City</option>
+                    </select>
+                </div>
+                <div class="col-sm-4">
+                    <p class="mb-1 fw-bold text-muted fs-6">Barangay</p>
+                    <select class="form-control form-select-sm  form-control-sm" data-toggle="select2">
+                        <option>Select</option>
+                        <option value="AK">Barangay A</option>
+                    </select>
+                </div>
+                <div class="col-sm-12" style="padding-top: 40px">
+                    <form action="/" method="post" class="dropzone" id="myAwesomeDropzone" data-plugin="dropzone"
+                          data-previews-container="#file-previews"
+                          data-upload-preview-template="#uploadPreviewTemplate">
+                        <div class="fallback">
+                            <input name="file" type="file" multiple />
+                        </div>
+
+                        <div class="dz-message needsclick">
+                            <i class="ti ti-cloud-upload h1 text-muted"></i>
+                            <h3>Drop files here or click to upload.</h3>
+                            <span class="text-muted fs-13">
+                                (This is just a demo dropzone. Selected files are
+                                <strong>not</strong> actually uploaded.)
+                            </span>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Preview -->
+            <div class="dropzone-previews mt-3" id="file-previews"></div>
+            <button class="btn btn-primary w-lg-25 rounded-pill " onclick="SaveOwner()" style="float:right"> Save</button>
+        </div>
+    </div>
+    <!-- end card-body -->
+</div>
+<!-- end card-->
+<!-- file preview template -->
+<div class="d-none" id="uploadPreviewTemplate">
+    <div class="card mt-1 mb-0 shadow-none border">
+        <div class="p-2">
+            <div class="row align-items-center">
+                <div class="col-auto">
+                    <img data-dz-thumbnail src="#" class="avatar-sm rounded bg-light" alt="">
+                </div>
+                <div class="col ps-0">
+                    <a href="javascript:void(0);" class="text-muted fw-medium" data-dz-name></a>
+                    <p class="mb-0" data-dz-size></p>
+                </div>
+                <div class="col-auto">
+                    <!-- Button -->
+                    <a href="" class="btn btn-link btn-lg text-muted" data-dz-remove>
+                        <i class="ti ti-x"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section scripts
+{
+    <script src="~/Content/js/components/form-fileupload.js"></script>
+}

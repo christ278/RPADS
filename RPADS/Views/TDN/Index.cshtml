@@ -1,0 +1,372 @@
+﻿@{
+
+    ViewBag.Title = "TDN";
+
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <!-- Left side: Title -->
+    <div class="page-title">
+        <h4 class="mb-0">@ViewBag.Title</h4>
+    </div>
+
+    <!-- Right side: Breadcrumb -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-0 bg-transparent p-0">
+            <li class="breadcrumb-item">
+                <a href="/" class="text-decoration-none text-muted">
+                    <i class="ti ti-home me-1"></i> Home
+                </a>
+            </li>
+            <li class="breadcrumb-item text-muted">
+                System Setup
+            </li>
+            <li class="breadcrumb-item active text-primary" aria-current="page">
+                @ViewBag.Title
+            </li>
+        </ol>
+    </nav>
+</div>
+
+
+<div class="d-flex">
+    <div class="card w-100">
+        <div class="p-3">
+            <div class="row">
+                <div class="col-sm-10">
+                    <div class="d-flex align-items-start flex-wrap">
+                        <label for="membersearch-input" class="visually-hidden">Search</label>
+                        <input type="search" class="form-control border-light bg-light bg-opacity-50 rounded-pill" id="membersearch-input"
+                               placeholder="Search...">
+                    </div>
+
+                    <!-- 🔽 Entries limit dropdown -->
+                    <div class="mt-2">
+                        <label class="form-label mb-0 small d-flex align-items-center text-muted">
+                            <span class="me-1">Show</span>
+                            <select id="entriesLimit" class="form-select form-select-sm rounded-pill" style="width: 70px">
+                                <option value="5">5</option>
+                                <option value="10" selected>10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                            </select>
+                            <span class="ms-1">entries</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-sm-2">
+                    <button class="btn btn-primary mt-2 mt-md-0 rounded-pill" type="button">
+                        <i class="ti ti-filter me-2 align-middle"></i>Search
+                    </button>
+                    <a href="@Url.Action("NewTDN", "TDN")"
+                       class="btn btn-primary rounded-circle shadow fab-button">
+                        <i class="ti ti-plus fs-3"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        @{
+            var tdnNumbers = new[] {
+        "TDN-2023-0001", "TDN-2023-0002", "TDN-2023-0003", "TDN-2023-0004",
+        "TDN-2023-0005", "TDN-2023-0006", "TDN-2023-0007", "TDN-2023-0008",
+        "TDN-2023-0009", "TDN-2023-0010"
+    };
+
+            var ownerNames = new[] {
+        "Juan Dela Cruz", "Maria Santos", "Carlos Mendoza", "Ana Reyes",
+        "Jose Ramirez", "Luisa Dizon", "Marco Cruz", "Isabel Garcia",
+        "Rafael Torres", "Carmen Flores"
+    };
+
+            var addressList = new[] {
+        "Brgy. San Isidro, Koronadal City", "Brgy. GPS, Koronadal City",
+        "Brgy. Morales, Koronadal City", "Brgy. Sta. Cruz, Koronadal City"
+    };
+
+            var random = new Random();
+        }
+        <div class="table-responsive">
+            <table class="table table-hover table-centered table-nowrap border-top mb-0">
+                <thead class="bg-light bg-opacity-25">
+                    <tr>
+                        <th class="ps-3 fw-bold fs-12 text-muted">#</th>
+                        <th class="ps-3 fw-bold fs-12 text-muted">TDN</th>
+                        <th class="ps-3 fw-bold fs-12 text-muted">Owners</th>
+                        <th class="ps-3 fw-bold fs-12 text-muted">Address</th>
+                        <th class="fs-12 fw-bold text-muted">Date Registered</th>
+                        <th class="fs-12 fw-bold text-muted" style="width: 80px;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < 10; i++)
+                    {
+                        var tdn = tdnNumbers[i % tdnNumbers.Length];
+                        var numOwners = random.Next(1, 4); // 1 to 3 owners
+                        var owners = ownerNames.OrderBy(x => random.Next()).Take(numOwners).ToList();
+                        var address = addressList[random.Next(addressList.Length)];
+                        var dateReg = DateTime.Now.AddDays(-random.Next(30)).ToString("MMMM dd, yyyy");
+
+                        <tr>
+                            <td class="ps-3">@((i + 1))</td>
+                            <td><span class="fw-medium">@tdn</span></td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+                                    @foreach (var owner in owners)
+                                    {
+                                        <span class="badge bg-secondary rounded-pill">
+                                            <i class="ti ti-user me-1"></i>@owner
+                                        </span>
+                                    }
+                                </div>
+                            </td>
+                            <td>
+                                <p class="mb-0 fw-medium">@address</p>
+                                <span class="fs-12 text-muted">Philippines, 9800</span>
+                            </td>
+                            <td>@dateReg</td>
+                            <td>
+                                <div class="hstack gap-1 justify-content-end">
+                                    <a href="javascript:void(0);" class="btn btn-soft-primary btn-icon btn-sm rounded-circle"
+                                       data-bs-toggle="offcanvas"
+                                       data-bs-target="#offcanvasTimeline"
+                                       aria-controls="offcanvasTimeline">
+                                        <i class="ti ti-history"></i>
+                                    </a>
+                                    <a href="javascript:void(0);" class="btn btn-soft-success btn-icon btn-sm rounded-circle">
+                                        <i class="ti ti-edit fs-16"></i>
+                                    </a>
+                                    <a href="javascript:void(0);" class="btn btn-soft-warning btn-icon btn-sm rounded-circle">
+                                        <i class="ti ti-upload"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <nav style="margin: 1rem">
+                <ul class="pagination pagination-boxed justify-content-end">
+                    <li class="page-item">
+                        <a class="page-link" href="javascript: void(0);" aria-label="Previous">
+                            <i class="ti ti-chevron-left"></i>
+                        </a>
+                    </li>
+                    <li class="page-item"><a class="page-link" href="javascript: void(0);">1</a></li>
+                    <li class="page-item active"><a class="page-link" href="javascript: void(0);">2</a></li>
+                    <li class="page-item"><a class="page-link" href="javascript: void(0);">3</a></li>
+                    <li class="page-item"><a class="page-link" href="javascript: void(0);">4</a></li>
+                    <li class="page-item"><a class="page-link" href="javascript: void(0);">5</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="javascript: void(0);" aria-label="Next">
+                            <i class="ti ti-chevron-right align-middle"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+
+
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasTimeline"
+     aria-labelledby="offcanvasRightLabel" style="width: 500px;">
+    <div class="offcanvas-body">
+        <a href="javascript:void(0);"
+           class="btn btn-soft-danger btn-icon btn-sm rounded-circle ms-auto"
+           data-bs-dismiss="offcanvas"
+           aria-label="Close" style="float:right">
+            <i class="ti ti-x"></i>
+        </a>
+        <form>
+            <center><h4 class="mb-1 fw-bold text-secondary p-2">Property Tree</h4></center>
+            <hr />
+            <div class="row justify-content-center">
+                <div class="timeline" dir="ltr">
+                    <div class="timeline-show mb-3 text-center rounded-pill">
+                        <h5 class="m-0 time-show-name">Today</h5>
+                    </div>
+
+                    <div class="timeline-lg-item timeline-item-left">
+                        <div class="timeline-desk">
+                            <div class="timeline-box">
+                                <span class="arrow-alt shadow-none"></span>
+                                <span class="timeline-icon avatar-sm">
+                                    <span class="avatar-title bg-light rounded-circle">
+                                        <iconify-icon icon="mdi:clipboard-text-clock-outline" class="text-info fs-28"></iconify-icon>
+                                    </span>
+                                </span>
+                                <div class="">
+                                    <div class="d-flex justify-content-between">
+                                        <p class="mb-2 fw-semibold fs-13">Ana Reyes</p>
+                                    </div>
+                                    <small class="mb-0 text-muted">1 hr ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-lg-item timeline-item-right">
+                        <div class="timeline-desk">
+                            <div class="timeline-box">
+                                <span class="arrow shadow-none"></span>
+                                <span class="timeline-icon avatar-sm">
+                                    <span class="avatar-title bg-light rounded-circle">
+                                        <iconify-icon icon="mdi:clipboard-text-clock-outline" class="text-info fs-28"></iconify-icon>
+
+                                    </span>
+                                </span>
+
+                                <div>
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-2 fw-semibold fs-13">Ana Reyes</h6>
+                                    </div>
+                                    <small class="mb-0 text-muted">2 years ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="timeline-lg-item timeline-item-left">
+                        <div class="timeline-desk">
+                            <div class="timeline-box">
+                                <span class="arrow-alt shadow-none"></span>
+                                <span class="timeline-icon avatar-sm">
+                                    <span class="avatar-title bg-light rounded-circle">
+                                        <iconify-icon icon="mdi:clipboard-text-clock-outline" class="text-info fs-28"></iconify-icon>
+
+                                    </span>
+                                </span>
+                                <div>
+                                    <div class="d-flex justify-content-between">
+                                        <h6 class="mb-2 fw-semibold fs-13">Jose Ramirez</h6>
+                                    </div>
+                                    <small class="mb-0 text-muted">3 year ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-lg-item timeline-item-right">
+                        <div class="timeline-desk">
+                            <div class="timeline-box">
+                                <span class="arrow shadow-none"></span>
+                                <span class="timeline-icon avatar-sm">
+                                    <span class="avatar-title bg-light rounded-circle">
+                                        <iconify-icon icon="mdi:clipboard-text-clock-outline" class="text-info fs-28"></iconify-icon>
+
+                                    </span>
+                                </span>
+                                <div>
+                                    <div class="d-flex justify-content-between">
+                                        <p class="mb-2 fw-semibold fs-13">Marco Cruz</p>
+                                    </div>
+                                    <small class="mb-0 text-muted">4 years ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-lg-item timeline-item-left">
+                        <div class="timeline-desk">
+                            <div class="timeline-box">
+                                <span class="arrow-alt shadow-none"></span>
+                                <span class="timeline-icon avatar-sm">
+                                    <span class="avatar-title bg-light rounded-circle">
+                                        <iconify-icon icon="mdi:clipboard-text-clock-outline" class="text-info fs-28"></iconify-icon>
+
+                                    </span>
+                                </span>
+                                <div>
+                                    <div class="d-flex justify-content-between">
+                                        <p class="mb-2 fw-semibold fs-13">Luisa Dizon</p>
+                                    </div>
+                                    <small class="mb-0 text-muted">5 years ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="timeline-lg-item timeline-item-right">
+                        <div class="timeline-desk">
+                            <div class="timeline-box">
+                                <span class="arrow shadow-none"></span>
+                                <span class="timeline-icon avatar-sm">
+                                    <span class="avatar-title bg-light rounded-circle">
+                                        <iconify-icon icon="mdi:clipboard-text-clock-outline" class="text-info fs-28"></iconify-icon>
+
+                                    </span>
+                                </span>
+                                <div>
+                                    <div class="d-flex justify-content-between">
+                                        <p class="fw-semibold fs-13">Jaun Carlo</p>
+                                    </div>
+                                    <small class="mb-0 text-muted">6 years ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-lg-item timeline-item-left">
+                        <div class="timeline-desk">
+                            <div class="timeline-box">
+                                <span class="arrow-alt shadow-none"></span>
+                                <span class="timeline-icon avatar-sm">
+                                    <span class="avatar-title bg-light rounded-circle">
+                                        <iconify-icon icon="mdi:clipboard-text-clock-outline" class="text-info fs-28"></iconify-icon>
+
+                                    </span>
+                                </span>
+                                <div>
+                                    <div class="d-flex justify-content-between">
+                                        <p class="fw-semibold fs-13">Carlos Mendoza</p>
+                                    </div>
+                                    <small class="mb-0 text-muted">7 years ago</small>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- end timeline -->
+
+                </div> <!-- end col -->
+                <!-- end row -->
+
+            </div>
+        </form>
+        <button class="btn btn-secondary w-100 rounded-pill"> Show More</button>
+    </div> <!-- end offcanvas-body-->
+</div>
+
+<script>
+    function SaveAccount() {
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            customClass: {
+                confirmButton: 'btn btn-primary me-2 mt-2',
+                cancelButton: 'btn btn-danger mt-2',
+            },
+            confirmButtonText: "Yes, delete it!",
+            buttonsStyling: false,
+            showCloseButton: true
+        }).then(function (result) {
+            if (result.value) {
+                Swal.fire({
+                    title: 'Deleted!',
+                    text: 'Your file has been deleted.',
+                    icon: 'success',
+                    customClass: {
+                        confirmButton: 'btn btn-primary mt-2',
+                    },
+                    buttonsStyling: false
+                })
+            }
+        });
+    }</script>

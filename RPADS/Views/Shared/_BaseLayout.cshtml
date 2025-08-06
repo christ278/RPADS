@@ -1,0 +1,13 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    @Html.Partial("~/Views/Shared/Partials/_TitleMeta.cshtml")
+    @RenderSection("styles", false)
+    @Html.Partial("~/Views/Shared/Partials/_HeadCSS.cshtml")
+</head>
+<body>
+    @RenderBody()
+    @Html.Partial("~/Views/Shared/Partials/_FooterScripts.cshtml")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

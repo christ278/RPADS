@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" data-layout="topnav">
+
+<head>
+    @Html.Partial("~/views/shared/partials/_titlemeta.cshtml")
+    @RenderSection("styles", false)
+    @Html.Partial("~/views/shared/partials/_headcss.cshtml")
+    <link href="~/Content/css/commonStyle.min.css" rel="stylesheet" />
+    <style>
+        * {
+            font-family: 'Poppins' !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        @Html.Partial("~/views/shared/partials/_topbar.cshtml")
+        @Html.Partial("~/views/shared/partials/_horizontalnav.cshtml")
+
+        <div class="page-content">
+            <div class="page-container">
+                @RenderBody()
+            </div>
+            @Html.Partial("~/views/shared/partials/_footer.cshtml")
+
+        </div>
+    </div>
+    @Html.Partial("~/views/shared/partials/_customizer.cshtml")
+    @Html.Partial("~/views/shared/partials/_footerscripts.cshtml")
+    @RenderSection("scripts", required: false)
+
+</body>
+
+</html>

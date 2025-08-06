@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+@{
+  var html_attributes = ViewBag.HTMLAttributes != null ? ViewBag.HTMLAttributes : "";
+}
+<style>
+    .body{
+        font-family: 'Outfit' !Important;
+    }
+</style>
+<html lang="en" @html_attributes>
+
+    <head>
+        @Html.Partial("~/views/shared/partials/_titlemeta.cshtml")
+        @RenderSection("styles", false)
+        @Html.Partial("~/views/shared/partials/_headcss.cshtml")
+    </head>
+
+    <body>
+
+        <div class="wrapper">
+
+        @Html.Partial("~/views/shared/partials/_topbar.cshtml")
+        @Html.Partial("~/views/shared/partials/_sidenav.cshtml")
+
+            <div class="page-content">
+                <div class="page-container">
+                   @RenderBody()
+                </div>
+
+                @Html.Partial("~/views/shared/partials/_footer.cshtml")
+
+            </div>
+        </div>
+
+        @Html.Partial("~/views/shared/partials/_customizer.cshtml")
+        @Html.Partial("~/views/shared/partials/_footerscripts.cshtml")
+        @RenderSection("scripts", required: false)
+
+    </body>
+
+</html>
